@@ -1,0 +1,123 @@
+{
+  "_comment": "Sanitized representative blueprint of the Make.com router scenario. Field names and structure match the Make.com blueprint format. Sensitive values (page IDs, tokens, account slugs) are replaced with placeholders.",
+  "name": "SIAS — Social Post Router",
+  "flow": [
+    {
+      "id": 1,
+      "module": "scenario-service:StartSubscenario",
+      "version": 1,
+      "metadata": {
+        "designer": { "x": 0, "y": 0 }
+      },
+      "parameters": {},
+      "mapper": {}
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": {
+        "designer": { "x": 300, "y": 0 }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "scenario-service:RunSubscenario",
+              "version": 1,
+              "parameters": {
+                "scenarioId": "{{SCENARIO_ID_FB_PHOTO}}"
+              },
+              "mapper": {
+                "message": "{{1.message}}",
+                "media_url": "{{1.media_url}}",
+                "target_account": "{{1.target_account}}"
+              },
+              "metadata": {
+                "designer": { "x": 600, "y": -150 }
+              }
+            }
+          ],
+          "label": "fb-photo",
+          "filter": {
+            "name": "Post type is fb-photo",
+            "conditions": [
+              [{ "a": "{{1.post_type}}", "b": "fb-photo", "o": "text:equal" }]
+            ]
+          }
+        },
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "scenario-service:RunSubscenario",
+              "version": 1,
+              "parameters": {
+                "scenarioId": "{{SCENARIO_ID_IG_PHOTO}}"
+              },
+              "mapper": {
+                "message": "{{1.message}}",
+                "media_url": "{{1.media_url}}",
+                "target_account": "{{1.target_account}}"
+              },
+              "metadata": {
+                "designer": { "x": 600, "y": 0 }
+              }
+            }
+          ],
+          "label": "ig-photo",
+          "filter": {
+            "name": "Post type is ig-photo",
+            "conditions": [
+              [{ "a": "{{1.post_type}}", "b": "ig-photo", "o": "text:equal" }]
+            ]
+          }
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "scenario-service:RunSubscenario",
+              "version": 1,
+              "parameters": {
+                "scenarioId": "{{SCENARIO_ID_FB_TEXT}}"
+              },
+              "mapper": {
+                "message": "{{1.message}}",
+                "target_account": "{{1.target_account}}"
+              },
+              "metadata": {
+                "designer": { "x": 600, "y": 150 }
+              }
+            }
+          ],
+          "label": "fb-text",
+          "filter": {
+            "name": "Post type is fb-text",
+            "conditions": [
+              [{ "a": "{{1.post_type}}", "b": "fb-text", "o": "text:equal" }]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": { "orphans": [] },
+    "zone": "us1.make.com"
+  }
+}
